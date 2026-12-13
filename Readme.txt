@@ -1,8 +1,8 @@
-# AgentFlow: Enhancing AI Decision-Making Through Multi-Agent Orchestration
+# AgentFlow: 
 
 A web app that shows how a team of specialized AI agents can produce better, more reliable answers than a single LLM call. A user's query goes through four agents in sequence, and each agent's output feeds the next.
 
-#how it works
+#How it works
 ┌──────────────┐
 │  User query  │
 └──────┬───────┘
@@ -53,8 +53,7 @@ A web app that shows how a team of specialized AI agents can produce better, mor
 
 The orchestrator (Express backend) manages the order, passes outputs between agents, and returns all four outputs to the UI.
 
-
-# Features
+ # Features
 - Four-agent sequential pipeline with live status per agent (Waiting / Running / Done)
 - Compare Mode:** single-LLM answer vs multi-agent answer, side by side
 - Agent Logs:** view the system prompt each agent used
@@ -63,22 +62,20 @@ The orchestrator (Express backend) manages the order, passes outputs between age
 - Clean, minimal UI with no external UI libraries
 
 # Tech stack
-
 - Frontend: React (Vite), plain CSS
 - Backend: Node.js, Express
 - LLM:Groq API (open LLaMA models)
 - State: in-memory, no database
 
 # why multi-agent?
-
 - Specialization: each agent has one focused job and prompt
 - Cross-checking: the Critic catches gaps and errors before the user sees them
 - Transparency: every step can be inspected
 - Modularity:*swap or upgrade one agent without touching the rest
 
-**Trade-offs:** more LLM calls mean higher latency and token cost, and an early bad output can propagate downstream.
-## Future scope
+Trade-offs: more LLM calls mean higher latency and token cost, and an early bad output can propagate downstream.
 
+# Future scope
 - Parallel agents for independent subtasks
 - Web search and tool use
 - Critic feedback loop (send work back for revision)
